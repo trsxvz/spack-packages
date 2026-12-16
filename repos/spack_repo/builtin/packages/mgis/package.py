@@ -38,6 +38,11 @@ class Mgis(CMakePackage):
 
     # Development versions used by the mfem-mgis package:
     version(
+        "snapshot-for-mfemmgis-1.1.0",
+        tag="MFrontGenericInterfaceSupport-3.2dev-MFEMMGIS-1.1.0",
+        commit="034ddc38a0ab2af68c084515084e2e996ae966a2",
+    )
+    version(
         "snapshot-for-mfemmgis-1.0.4",
         tag="MFrontGenericInterfaceSupport-3.2dev-MFEMMGIS-1.0.4",
         commit="4dfbe893e1a0a48a3ae32f1e3ded88008955c0a4",
@@ -106,7 +111,7 @@ class Mgis(CMakePackage):
     variant("python", default=True, description="Enables python bindings")
     variant("static", default=False, description="Enables static libraries")
 
-    with when("@3.1:,rliv-3.1,snapshot-for-mfemmgis-1.0.4"):
+    with when("@3.1:,rliv-3.1,snapshot-for-mfemmgis-1.0.4:snapshot-for-mfemmgis-1.1.0"):
         variant("openmp", default=False, description="Enables openmp support")
         variant("mgis-function", default=True, description="Enables MGIS/Function")
         variant(
@@ -115,7 +120,7 @@ class Mgis(CMakePackage):
             description="use exceptions to report contract violation and error reporting",
         )
 
-    with when("@3.1:,snapshot-for-mfemmgis-1.0.4"):
+    with when("@3.1:,snapshot-for-mfemmgis-1.0.4:snapshot-for-mfemmgis-1.1.0"):
         depends_on("py-pybind11", when="+python", type=("build", "link", "run"))
 
     # dependencies
@@ -151,13 +156,14 @@ class Mgis(CMakePackage):
     depends_on("tfel@rliv-3.3", when="@rliv-1.1")
     depends_on("tfel@rliv-3.2", when="@rliv-1.0")
     depends_on("tfel@master", when="@master")
+    depends_on("tfel@snapshot-for-mfemmgis-1.1.0", when="@snapshot-for-mfemmgis-1.1.0")
     depends_on("tfel@snapshot-for-mfemmgis-1.0.4", when="@snapshot-for-mfemmgis-1.0.4")
     depends_on("tfel@snapshot-for-mfemmgis-1.0.1", when="@snapshot-for-mfemmgis-1.0.1")
     depends_on("tfel@snapshot-for-mfemmgis-1.0.0", when="@snapshot-for-mfemmgis-1.0.0")
 
     depends_on("py-numpy", when="+python", type=("build", "link", "run"))
 
-    with when("@3.1:,snapshot-for-mfemmgis-1.0.4"):
+    with when("@3.1:,snapshot-for-mfemmgis-1.0.4:snapshot-for-mfemmgis-1.1.0"):
         depends_on("py-pybind11", when="+python", type=("build", "link", "run"))
 
     with when("@1.0:3.0.99,snapshot-for-mfemmgis-1.0.0,snapshot-for-mfemmgis-1.0.1"):

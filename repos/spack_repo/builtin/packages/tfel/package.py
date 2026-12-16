@@ -52,6 +52,11 @@ class Tfel(CMakePackage):
 
     # Development versions used by the mfem-mgis package:
     version(
+        "snapshot-for-mfemmgis-1.1.0",
+        tag="TFEL-5.2dev-MFEMMGIS-1.1.0",
+        commit="e5e6f25c464f39f6895dc85ccc3613451053c565",
+    )
+    version(
         "snapshot-for-mfemmgis-1.0.4",
         tag="TFEL-5.2dev-MFEMMGIS-1.0.4",
         commit="ae4ba465461b61da7ecffea06c5de7004ac267a3",
@@ -209,7 +214,7 @@ class Tfel(CMakePackage):
     variant(
         "tdls",
         default=False,
-        when="@master",
+        when="@master,snapshot-for-mfemmgis-1.1.0",
         description="Makes TDLS linear solvers available in TFEL/MFront",
     )
     variant(
@@ -233,7 +238,7 @@ class Tfel(CMakePackage):
         depends_on("python", type=("build", "link", "run"))
         depends_on("py-numpy", type=("build", "link", "run"))
 
-        with when("@5.1:,snapshot-for-mfemmgis-1.0.4"):
+        with when("@5.1:,snapshot-for-mfemmgis-1.0.4:snapshot-for-mfemmgis-1.1.0"):
             depends_on("py-pybind11", type=("build", "link", "run"))
 
         with when("@2.0.4:5.0.99,snapshot-for-mfemmgis-1.0.0,snapshot-for-mfemmgis-1.0.1"):
@@ -244,7 +249,7 @@ class Tfel(CMakePackage):
 
         extends("python", when="+python_bindings")
 
-    conflicts("%gcc@:7", when="@4:,snapshot-for-mfemmgis-1.0.0:snapshot-for-mfemmgis-1.0.4")
+    conflicts("%gcc@:7", when="@4:,snapshot-for-mfemmgis-1.0.0:snapshot-for-mfemmgis-1.1.0")
 
     def cmake_args(self):
         args = []
